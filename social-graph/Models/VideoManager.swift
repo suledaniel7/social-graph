@@ -9,12 +9,19 @@ import Foundation
 import SwiftUI
 import AVKit
 
+enum LoadingState {
+    case idle, loading, playing, error(Error)
+}
+
 class VideoManager: ObservableObject {
     @Published private(set) var videos: [VideoData] = []
     @Published var currentPlayer: AVPlayer?
     @Published var activeVideoID: Int?
+    @Published var loadingState: LoadingState = .idle
+    @Published var likedVideoIDs: Set<Int> = []
     private var currentPage = 1
     private var isFetching = false
+    private var playerItemObserver: NSKeyValueObservation?
     
     init(){
         Task.init{
@@ -22,21 +29,28 @@ class VideoManager: ObservableObject {
         }
     }
     
-//    func playVideo(for id: Int, url: URL){
-//        if activeVideoID != id {
-//            activeVideoID = id
-//            print("Currently Playing Video: \(id)")
-//            currentPlayer = AVPlayer(url: url)
-//            currentPlayer?.play()
-//        }
-//    }
     
     func playVideo(for id: Int, url: URL){
         guard activeVideoID != id else {return}
+        self.loadingState = .loading
         
         currentPlayer?.pause()
         
-        let newPlayer = AVPlayer(url: url)
+        let playerItem = AVPlayerItem(url: url)
+        playerItemObserver = playerItem.observe(\.status, options: [.new]) { [weak self] item, change in
+            DispatchQueue.main.async {
+                switch item.status {
+                case .readyToPlay:
+                    self?.loadingState = .playing
+                case .failed:
+                    self?.loadingState = .error(item.error ?? NSError(domain: "VideoError", code: -1))
+                default:
+                    break
+                }
+            }
+        }
+        
+        let newPlayer = AVPlayer(playerItem: playerItem)
         self.activeVideoID = id
         self.currentPlayer = newPlayer
         newPlayer.play()
@@ -52,9 +66,24 @@ class VideoManager: ObservableObject {
         }
     }
     
+    func toggleLike(for video: VideoData){
+        if likedVideoIDs.contains(video.id){
+            likedVideoIDs.remove(video.id)
+        } else {
+            likedVideoIDs.insert(video.id)
+        }
+    }
+    
+    func retry(video: VideoData, url: URL) {
+        self.loadingState = .loading
+        self.currentPlayer = nil
+        playVideo(for: video.id, url: url)
+    }
+    
     func retrieveVideos() async {
         do {
             guard !isFetching else {return}
+            guard currentPage != 11 else {return}
             isFetching = true
             
             guard let url = URL(string:  "https://api.pexels.com/videos/search?query=people&per_page=20&page=\(currentPage)&orientation=portrait") else { fatalError("Missing URL") }
@@ -102,6 +131,11 @@ struct VideoData: Identifiable, Codable {
     let image: String
     let videoFiles: [VideoFile]
     let videoPictures: [VideoPicture]
+    let user: User
+    
+    func isLiked(in manager: VideoManager) -> Bool {
+        return manager.likedVideoIDs.contains(self.id)
+    }
     
     struct VideoFile: Codable {
         let id: Int

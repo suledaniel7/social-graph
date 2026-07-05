@@ -11,7 +11,7 @@ import SwiftUI
 struct social_graphApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            VideoView()
         }
     }
 }
