@@ -1,0 +1,145 @@
+{
+    "id": 6655746,
+    "width": 1920,
+    "height": 1080,
+    "duration": 12,
+    "full_res": null,
+    "tags": [],
+    "url": "https://www.pexels.com/video/men-teaching-kids-how-to-use-bow-and-arrow-6655746/",
+    "image": "https://images.pexels.com/videos/6655746/pexels-photo-6655746.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200",
+    "avg_color": null,
+    "user": {
+        "id": 3149039,
+        "name": "RDNE Stock project",
+        "url": "https://www.pexels.com/@rdne"
+    },
+    "video_files": [
+        {
+            "id": 10125958,
+            "quality": "sd",
+            "file_type": "video/mp4",
+            "width": 640,
+            "height": 360,
+            "fps": 30.0,
+            "link": "https://videos.pexels.com/video-files/6655746/6655746-sd_640_360_30fps.mp4",
+            "size": 969584
+        },
+        {
+            "id": 10125993,
+            "quality": "hd",
+            "file_type": "video/mp4",
+            "width": 1280,
+            "height": 720,
+            "fps": 30.0,
+            "link": "https://videos.pexels.com/video-files/6655746/6655746-hd_1280_720_30fps.mp4",
+            "size": 3413575
+        },
+        {
+            "id": 10126048,
+            "quality": "hd",
+            "file_type": "video/mp4",
+            "width": 1920,
+            "height": 1080,
+            "fps": 30.0,
+            "link": "https://videos.pexels.com/video-files/6655746/6655746-hd_1920_1080_30fps.mp4",
+            "size": 8821078
+        },
+        {
+            "id": 10126115,
+            "quality": "sd",
+            "file_type": "video/mp4",
+            "width": 426,
+            "height": 240,
+            "fps": 30.0,
+            "link": "https://videos.pexels.com/video-files/6655746/6655746-sd_426_240_30fps.mp4",
+            "size": 574544
+        },
+        {
+            "id": 10126196,
+            "quality": "sd",
+            "file_type": "video/mp4",
+            "width": 960,
+            "height": 540,
+            "fps": 30.0,
+            "link": "https://videos.pexels.com/video-files/6655746/6655746-sd_960_540_30fps.mp4",
+            "size": 2209308
+        }
+    ],
+    "video_pictures": [
+        {
+            "id": 4876057,
+            "nr": 0,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-0.jpg"
+        },
+        {
+            "id": 4876064,
+            "nr": 1,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-1.jpg"
+        },
+        {
+            "id": 4876072,
+            "nr": 2,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-2.jpg"
+        },
+        {
+            "id": 4876078,
+            "nr": 3,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-3.jpg"
+        },
+        {
+            "id": 4876086,
+            "nr": 4,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-4.jpg"
+        },
+        {
+            "id": 4876092,
+            "nr": 5,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-5.jpg"
+        },
+        {
+            "id": 4876101,
+            "nr": 6,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-6.jpg"
+        },
+        {
+            "id": 4876121,
+            "nr": 7,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-7.jpg"
+        },
+        {
+            "id": 4876132,
+            "nr": 8,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-8.jpg"
+        },
+        {
+            "id": 4876145,
+            "nr": 9,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-9.jpg"
+        },
+        {
+            "id": 4876151,
+            "nr": 10,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-10.jpg"
+        },
+        {
+            "id": 4876159,
+            "nr": 11,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-11.jpg"
+        },
+        {
+            "id": 4876164,
+            "nr": 12,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-12.jpg"
+        },
+        {
+            "id": 4876180,
+            "nr": 13,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-13.jpg"
+        },
+        {
+            "id": 4876188,
+            "nr": 14,
+            "picture": "https://images.pexels.com/videos/6655746/pictures/preview-14.jpg"
+        }
+    ]
+}
